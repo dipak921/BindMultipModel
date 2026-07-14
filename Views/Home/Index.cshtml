@@ -1,0 +1,78 @@
+﻿@model BindMultipModel.Models.SchoolViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<br />
+<h2>Student Details</h2>
+@if (Model.MyStudent != null && Model.MyStudent.Any())
+{
+    <div class="container">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Standard</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model.MyStudent)
+                {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.Name</td>
+                        <td>@student.Gender</td>
+                        <td>@student.Standard</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h2>No Data Found</h2>
+}
+
+
+
+
+<h2>Teacher Details</h2>
+@if (Model.MyStudent != null || Model.MyTeacher.Any())
+{
+    <div class="container">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Qualification</th>
+                    <th>Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model.MyTeacher)
+                {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.Name</td>
+                        <td>@student.Qulification</td>
+                        <td>@student.Salary</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h2>No Data Found</h2>
+}
